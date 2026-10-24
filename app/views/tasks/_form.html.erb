@@ -1,0 +1,10 @@
+<%= form_with(model: task) do |form| %>
+  <%= hidden_field_tag :project_id, params[:project_id] || @project&.id %>
+
+  <div class="mb-3">
+    <%= form.label :title, "Task name" %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+  </div>
+
+  <%= form.submit "Create Task", class: "btn btn-primary" %>
+<% end %>
