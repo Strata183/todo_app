@@ -1,6 +1,6 @@
 source "https://rubygems.org"
 
-gem "json", "< 3.0.0"
+gem "json", "< 4.0.0"
 gem "bootstrap", "~> 5.3"
 gem 'dartsass-rails'
 
