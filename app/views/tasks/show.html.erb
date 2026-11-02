@@ -1,10 +1,2 @@
-<p style="color: green"><%= notice %></p>
-
-<%= render @task %>
-
-<div>
-  <%= link_to "Edit this task", edit_task_path(@task) %> |
-  <%= link_to "Back to tasks", tasks_path %>
-
-  <%= button_to "Destroy this task", @task, method: :delete %>
-</div>
+<% content_for :title, @task.title %>
+<main class="container py-4"><nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><%= link_to "Projects", projects_path %></li><li class="breadcrumb-item"><%= link_to @task.project.name, project_tasks_path(@task.project) %></li><li class="breadcrumb-item active"><%= @task.title %></li></ol></nav><h1><%= @task.title %></h1><p><%= @task.completed? ? "Complete" : "Incomplete" %></p><%= link_to "Edit", edit_task_path(@task), class: "btn btn-primary" %></main>

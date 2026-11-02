@@ -1,12 +1,2 @@
 <% content_for :title, "New project" %>
-
-<div class="project-form-container">
-  <h1>New project</h1>
-  <%= render "form", project: @project%>
-</div>
-
-<br>
-
-<div>
-  <%= link_to "Back to projects", projects_path %>
-</div>
+<main class="container"><h1 class="h2 text-center mt-4">New project</h1><%= render "form", project: @project %></main>
