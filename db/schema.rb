@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_23_204206) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_08_000000) do
   create_table "projects", force: :cascade do |t|
     t.string "name"
     t.integer "user_id", null: false
@@ -25,6 +25,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_23_204206) do
     t.integer "project_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "completed_by"
+    t.datetime "completed_at"
     t.index ["project_id"], name: "index_tasks_on_project_id"
   end
 

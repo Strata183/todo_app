@@ -1,5 +1,6 @@
 class TasksController < ApplicationController
-  before_action :set_task, only: %i[show edit update destroy]
+  before_action :set_task, only: %i[show edit update destroy update_status]
+  skip_forgery_protection only: [:update_status]
 
   def index
     @project = current_user.projects.find(params.expect(:project_id))
@@ -37,6 +38,25 @@ class TasksController < ApplicationController
     project = @task.project
     @task.destroy!
     redirect_to project_tasks_path(project), notice: "Task was successfully deleted.", status: :see_other
+  end
+
+  def update_status
+    completed = ActiveModel::Type::Boolean.new.cast(params[:completed])
+    attributes = {
+      completed: completed,
+      completed_by: completed ? current_user.email : nil,
+      completed_at: completed ? Time.current : nil
+    }
+
+    if @task.update(attributes)
+      render json: {
+        completed: @task.completed?,
+        completed_by: @task.completed_by,
+        completed_at: @task.completed_at&.strftime("%Y-%m-%d %H:%M")
+      }
+    else
+      render json: { errors: @task.errors.full_messages }, status: :unprocessable_entity
+    end
   end
 
   private
