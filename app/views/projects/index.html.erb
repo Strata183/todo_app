@@ -3,22 +3,13 @@
   <% if notice.present? %><div class="alert alert-success alert-dismissible fade show"><%= notice %><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div><% end %>
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h1 class="h2 mb-0">Projects</h1>
-    <%= link_to "New project", new_project_path, class: "btn btn-primary" %>
+    <%= link_to "New Project", new_project_path, class: "btn btn-primary project-modal-link" %>
   </div>
   <div id="projects" class="row g-4">
-    <% @projects.each do |project| %>
-      <% total = project.tasks.size; complete = project.tasks.count(&:completed?); progress = total.zero? ? 0 : (complete.to_f / total * 100).round %>
-      <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
-        <div class="card h-100 shadow-sm">
-          <div class="card-header text-center fw-semibold"><%= project.name %></div>
-          <div class="card-body">
-            <p class="mb-2">Total tasks: <%= total %></p>
-            <p class="mb-2">Progress: <%= progress %>%</p>
-            <div class="progress" role="progressbar" aria-label="Project progress" aria-valuenow="<%= progress %>" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: <%= progress %>%"></div></div>
-          </div>
-          <div class="card-footer text-center"><%= link_to "View Project", project_tasks_path(project) %></div>
-        </div>
-      </div>
-    <% end %>
+    <% @projects.each do |project| %><%= render "project_card", project: project %><% end %>
   </div>
 </main>
+
+<div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content"></div></div>
+</div>

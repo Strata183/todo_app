@@ -11,24 +11,43 @@ class ProjectsController < ApplicationController
 
   def new
     @project = current_user.projects.build
+    render partial: "modal_form", locals: { project: @project }, layout: false if request.xhr?
   end
 
-  def edit; end
+  def edit
+    render partial: "modal_form", locals: { project: @project }, layout: false if request.xhr?
+  end
 
   def create
     @project = current_user.projects.build(project_params)
     if @project.save
-      redirect_to project_tasks_path(@project), notice: "Project was successfully created."
+      if request.xhr?
+        render partial: "project_card", locals: { project: @project }, status: :created, layout: false
+      else
+        redirect_to project_tasks_path(@project), notice: "Project was successfully created."
+      end
     else
-      render :new, status: :unprocessable_content
+      if request.xhr?
+        render partial: "modal_form", locals: { project: @project }, status: :unprocessable_content, layout: false
+      else
+        render :new, status: :unprocessable_content
+      end
     end
   end
 
   def update
     if @project.update(project_params)
-      redirect_to project_tasks_path(@project), notice: "Project was successfully updated."
+      if request.xhr?
+        render partial: "project_card", locals: { project: @project }, layout: false
+      else
+        redirect_to project_tasks_path(@project), notice: "Project was successfully updated."
+      end
     else
-      render :edit, status: :unprocessable_content
+      if request.xhr?
+        render partial: "modal_form", locals: { project: @project }, status: :unprocessable_content, layout: false
+      else
+        render :edit, status: :unprocessable_content
+      end
     end
   end
 
@@ -44,6 +63,6 @@ class ProjectsController < ApplicationController
   end
 
   def project_params
-    params.expect(project: [:name])
+    params.expect(project: [:name, :description])
   end
 end

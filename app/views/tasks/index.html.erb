@@ -2,8 +2,8 @@
 <main class="container py-3">
   <% if notice.present? %><div class="alert alert-success alert-dismissible fade show"><%= notice %><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div><% end %>
   <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><%= link_to "Projects", projects_path %></li><li class="breadcrumb-item active" aria-current="page"><%= @project.name %></li></ol></nav>
-  <div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h2 mb-0"><%= @project.name %></h1><div class="dropdown"><button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">Actions</button><ul class="dropdown-menu dropdown-menu-end"><li><%= link_to "Edit", edit_project_path(@project), class: "dropdown-item" %></li><li><%= button_to "Archive", project_path(@project), method: :delete, class: "dropdown-item", form: { data: { turbo_confirm: "Delete this project and its tasks?" } } %></li></ul></div></div>
-  <div class="border rounded p-3 mb-4 text-secondary"><%= @project.name %> Description...</div>
+  <div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h2 mb-0" id="project-heading"><%= @project.name %></h1><div class="dropdown"><button class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">Actions</button><ul class="dropdown-menu dropdown-menu-end"><li><%= link_to "Edit", edit_project_path(@project), class: "dropdown-item project-modal-link" %></li><li><%= button_to "Archive", project_path(@project), method: :delete, class: "dropdown-item", form: { data: { turbo_confirm: "Delete this project and its tasks?" } } %></li></ul></div></div>
+  <div class="border rounded p-3 mb-4 text-secondary" id="project-description"><%= @project.description.presence || "No project description yet." %></div>
   <h2 class="h4 mb-3">Tasks</h2>
   <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Name</th><th>Complete</th><th>Completed By</th><th>Completed At</th><th>Actions</th></tr></thead><tbody id="tasks">
     <% single_task = @tasks.length == 1 %>
@@ -12,5 +12,8 @@
   <%= link_to "New Task", new_project_task_path(@project), class: "btn btn-primary task-modal-link" %>
 </main>
 <div class="modal fade" id="taskModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content"></div></div>
+</div>
+<div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog"><div class="modal-content"></div></div>
 </div>

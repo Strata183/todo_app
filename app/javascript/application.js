@@ -4,6 +4,18 @@ import "bootstrap"
 import "controllers"
 
 document.addEventListener("click", async (event) => {
+  const projectModalLink = event.target.closest(".project-modal-link")
+  if (projectModalLink) {
+    event.preventDefault()
+    const modalElement = document.querySelector("#projectModal")
+    const response = await fetch(projectModalLink.href, {
+      headers: { "X-Requested-With": "XMLHttpRequest" }
+    })
+    modalElement.querySelector(".modal-content").innerHTML = await response.text()
+    bootstrap.Modal.getOrCreateInstance(modalElement).show()
+    return
+  }
+
   const modalLink = event.target.closest(".task-modal-link")
   if (modalLink) {
     event.preventDefault()
@@ -53,10 +65,12 @@ document.addEventListener("click", async (event) => {
 })
 
 document.addEventListener("submit", async (event) => {
-  const form = event.target.closest("#taskModal form")
+  const form = event.target.closest("#taskModal form, #projectModal form")
   if (!form) return
 
   event.preventDefault()
+  const modalElement = form.closest(".modal")
+  const isProjectForm = modalElement.id === "projectModal"
 
   const response = await fetch(form.action, {
     method: "POST",
@@ -66,20 +80,37 @@ document.addEventListener("submit", async (event) => {
   const responseHtml = await response.text()
 
   if (response.status === 422) {
-    document.querySelector("#taskModal .modal-content").innerHTML = responseHtml
+    modalElement.querySelector(".modal-content").innerHTML = responseHtml
     return
   }
 
   const template = document.createElement("template")
   template.innerHTML = responseHtml.trim()
-  const taskRow = template.content.firstElementChild
-  const existingRow = document.querySelector(`#task_${taskRow.dataset.taskId}`)
+  const responseElement = template.content.firstElementChild
 
-  if (existingRow) {
-    existingRow.replaceWith(taskRow)
+  if (isProjectForm) {
+    const projectId = responseElement.dataset.projectId
+    const existingCard = document.querySelector(`#project_${projectId}`)
+    if (existingCard) {
+      existingCard.replaceWith(responseElement)
+    } else if (document.querySelector("#projects")) {
+      document.querySelector("#projects").append(responseElement)
+    }
+
+    const projectHeading = document.querySelector("#project-heading")
+    if (projectHeading) {
+      projectHeading.textContent = responseElement.dataset.projectName
+      document.querySelector("#project-description").textContent = responseElement.dataset.projectDescription || "No project description yet."
+    }
   } else {
-    document.querySelector("#tasks").append(taskRow)
+    const taskId = responseElement.dataset.taskId
+    const existingRow = document.querySelector(`#task_${taskId}`)
+    if (existingRow) {
+      existingRow.replaceWith(responseElement)
+    } else {
+      document.querySelector("#tasks").append(responseElement)
+    }
   }
 
-  bootstrap.Modal.getInstance(document.querySelector("#taskModal")).hide()
+  bootstrap.Modal.getInstance(modalElement).hide()
 })

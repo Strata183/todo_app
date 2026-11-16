@@ -1,0 +1,16 @@
+<% total = project.tasks.size; complete = project.tasks.count(&:completed?); progress = total.zero? ? 0 : (complete.to_f / total * 100).round %>
+<div class="col-12 col-sm-6 col-lg-4 col-xl-3" id="project_<%= project.id %>" data-project-id="<%= project.id %>" data-project-name="<%= project.name %>" data-project-description="<%= project.description %>">
+  <div class="card h-100 shadow-sm">
+    <div class="card-header text-center fw-semibold"><%= project.name %></div>
+    <div class="card-body">
+      <% if project.description.present? %><p class="card-text"><%= project.description %></p><% end %>
+      <p class="mb-2">Total tasks: <%= total %></p>
+      <p class="mb-2">Progress: <%= progress %>%</p>
+      <div class="progress" role="progressbar" aria-label="Project progress" aria-valuenow="<%= progress %>" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: <%= progress %>%"></div></div>
+    </div>
+    <div class="card-footer text-center">
+      <%= link_to "View Project", project_tasks_path(project) %>
+      <%= link_to "Edit", edit_project_path(project), class: "ms-2 project-modal-link" %>
+    </div>
+  </div>
+</div>
