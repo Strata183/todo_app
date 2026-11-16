@@ -24,7 +24,7 @@ class TasksController < ApplicationController
     @task = @project.tasks.build(task_params)
     if @task.save
       if request.xhr?
-        render partial: "task_row", locals: { task: @task }, status: :created, layout: false
+        render partial: "task_row", locals: { task: @task, dropup: true }, status: :created, layout: false
       else
         redirect_to project_tasks_path(@project), notice: "Task was successfully created."
       end
@@ -40,7 +40,8 @@ class TasksController < ApplicationController
   def update
     if @task.update(task_params)
       if request.xhr?
-        render partial: "task_row", locals: { task: @task }, layout: false
+        last_task = @task.project.tasks.order(:created_at).last
+        render partial: "task_row", locals: { task: @task, dropup: last_task == @task }, layout: false
       else
         redirect_to project_tasks_path(@task.project), notice: "Task was successfully updated."
       end
