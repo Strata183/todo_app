@@ -6,7 +6,10 @@
   <div class="border rounded p-3 mb-4 text-secondary"><%= @project.name %> Description...</div>
   <h2 class="h4 mb-3">Tasks</h2>
   <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Name</th><th>Complete</th><th>Completed By</th><th>Completed At</th><th>Actions</th></tr></thead><tbody id="tasks">
-    <% @tasks.each do |task| %><tr id="task_<%= task.id %>"><td><%= task.title %></td><td class="status"><%= task.completed? %></td><td class="completed-by"><%= task.completed_by %></td><td class="completed-at"><%= task.completed_at&.strftime("%Y-%m-%d %H:%M") %></td><td class="status-actions"><% if task.completed? %><button type="button" class="btn btn-sm btn-outline-secondary incomplete-button" data-task-id="<%= task.id %>">Incomplete</button><% else %><button type="button" class="btn btn-sm btn-success complete-button" data-task-id="<%= task.id %>">Complete</button><% end %><div class="dropdown d-inline-block ms-2"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">Actions</button><ul class="dropdown-menu dropdown-menu-end"><li><%= link_to "Edit", edit_task_path(task), class: "dropdown-item" %></li><li><%= button_to "Destroy", task_path(task), method: :delete, class: "dropdown-item text-danger", form: { data: { turbo_confirm: "Delete this task?" } } %></li></ul></div></td></tr><% end %>
+    <% @tasks.each do |task| %><%= render "task_row", task: task %><% end %>
   </tbody></table></div>
-  <%= link_to "New task", new_project_task_path(@project), class: "btn btn-primary" %>
+  <%= link_to "New Task", new_project_task_path(@project), class: "btn btn-primary task-modal-link" %>
 </main>
+<div class="modal fade" id="taskModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog"><div class="modal-content"></div></div>
+</div>

@@ -12,25 +12,44 @@ class TasksController < ApplicationController
   def new
     @project = current_user.projects.find(params.expect(:project_id))
     @task = @project.tasks.build
+    render partial: "modal_form", locals: { task: @task, project: @project }, layout: false if request.xhr?
   end
 
-  def edit; end
+  def edit
+    render partial: "modal_form", locals: { task: @task, project: @task.project }, layout: false if request.xhr?
+  end
 
   def create
     @project = current_user.projects.find(params.expect(:project_id))
     @task = @project.tasks.build(task_params)
     if @task.save
-      redirect_to project_tasks_path(@project), notice: "Task was successfully created."
+      if request.xhr?
+        render partial: "task_row", locals: { task: @task }, status: :created, layout: false
+      else
+        redirect_to project_tasks_path(@project), notice: "Task was successfully created."
+      end
     else
-      render :new, status: :unprocessable_content
+      if request.xhr?
+        render partial: "modal_form", locals: { task: @task, project: @project }, status: :unprocessable_content, layout: false
+      else
+        render :new, status: :unprocessable_content
+      end
     end
   end
 
   def update
     if @task.update(task_params)
-      redirect_to project_tasks_path(@task.project), notice: "Task was successfully updated."
+      if request.xhr?
+        render partial: "task_row", locals: { task: @task }, layout: false
+      else
+        redirect_to project_tasks_path(@task.project), notice: "Task was successfully updated."
+      end
     else
-      render :edit, status: :unprocessable_content
+      if request.xhr?
+        render partial: "modal_form", locals: { task: @task, project: @task.project }, status: :unprocessable_content, layout: false
+      else
+        render :edit, status: :unprocessable_content
+      end
     end
   end
 
