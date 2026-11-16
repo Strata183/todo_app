@@ -9,7 +9,7 @@
     <% else %>
       <button type="button" class="btn btn-sm btn-success complete-button" data-task-id="<%= task.id %>">Complete</button>
     <% end %>
-    <div class="dropdown d-inline-block ms-2 <%= "dropup" if dropup %>">
+    <div class="dropdown d-inline-block ms-2 <%= drop_direction %>">
       <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">Actions</button>
       <ul class="dropdown-menu dropdown-menu-end">
         <li><%= link_to "Edit", edit_task_path(task), class: "dropdown-item task-modal-link" %></li>

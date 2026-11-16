@@ -6,7 +6,8 @@
   <div class="border rounded p-3 mb-4 text-secondary"><%= @project.name %> Description...</div>
   <h2 class="h4 mb-3">Tasks</h2>
   <div class="table-responsive"><table class="table table-striped align-middle"><thead><tr><th>Name</th><th>Complete</th><th>Completed By</th><th>Completed At</th><th>Actions</th></tr></thead><tbody id="tasks">
-    <% @tasks.each_with_index do |task, index| %><%= render "task_row", task: task, dropup: index == @tasks.length - 1 %><% end %>
+    <% single_task = @tasks.length == 1 %>
+    <% @tasks.each_with_index do |task, index| %><%= render "task_row", task: task, drop_direction: (single_task ? "dropstart" : (index == @tasks.length - 1 ? "dropup" : "")) %><% end %>
   </tbody></table></div>
   <%= link_to "New Task", new_project_task_path(@project), class: "btn btn-primary task-modal-link" %>
 </main>
