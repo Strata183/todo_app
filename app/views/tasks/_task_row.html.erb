@@ -1,15 +1,12 @@
 <tr id="task_<%= task.id %>" data-task-id="<%= task.id %>">
   <td><%= task.title %></td>
-  <td class="status"><%= task.completed? %></td>
+  <td class="status">
+    <%= check_box_tag "completed_#{task.id}", "1", task.completed?, class: "form-check-input completed-check-box", data: { task_id: task.id }, aria: { label: "Mark #{task.title} as complete" } %>
+  </td>
   <td class="completed-by"><%= task.completed_by %></td>
   <td class="completed-at"><%= task.completed_at&.strftime("%Y-%m-%d %H:%M") %></td>
   <td class="status-actions">
-    <% if task.completed? %>
-      <button type="button" class="btn btn-sm btn-outline-secondary incomplete-button" data-task-id="<%= task.id %>">Incomplete</button>
-    <% else %>
-      <button type="button" class="btn btn-sm btn-success complete-button" data-task-id="<%= task.id %>">Complete</button>
-    <% end %>
-    <div class="dropdown d-inline-block ms-2 <%= drop_direction %>">
+    <div class="dropdown d-inline-block <%= drop_direction %>">
       <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">Actions</button>
       <ul class="dropdown-menu dropdown-menu-end">
         <li><%= link_to "Edit", edit_task_path(task), class: "dropdown-item task-modal-link" %></li>
